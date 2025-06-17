@@ -46,7 +46,9 @@ instruction_def instruction_set[] = {
     {"blt", 0xB0},
     {"bgt", 0xC0},
     {"return", 0xD0},
-    {"noop", 0xE0},
+    {"noop1", 0xE0},
+    {"start", 0xEE},
+    {"noop2", 0xF0},
     {"halt", 0xFF}, // special instruction to halt execution
 };
 
@@ -58,13 +60,15 @@ instruction_def instruction_set[] = {
 //match and encode opcodes and operands
 //output bytecode to a file
 
+/**
+ * @brief parent function for assembler functionality. will call other functions to assemble code in steps. 
+ */
 void assemble();
-    // This function will read assembly code from a file,
-    // tokenize the instructions, match them with the opcode definitions,
-    // and write the resulting bytecode to an output file.
-    // The implementation details will depend on the specific requirements
-    // of the assembler and the format of the assembly code.
+    
 
+
+void read_in_file();
+    // This function will read the assembly code from a file, into an array where it can then be tokenized
 
 
 
