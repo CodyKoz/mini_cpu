@@ -1,0 +1,5 @@
+start:
+addi R1, 5;
+
+
+halt;
