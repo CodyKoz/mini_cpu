@@ -66,11 +66,20 @@ instruction_def instruction_set[] = {
 void assemble();
     
 
-
+// This function will read the assembly code from a file, into an array where it can then be tokenized
 void read_in_file();
-    // This function will read the assembly code from a file, into an array where it can then be tokenized
+    
+/**
+ * @brief Removes newline characters from the file_string array.
+ * This function is used to clean up the input read from the assembly code file.
+ */
+void remove_newlines();
 
-
-
+/**
+ * @brief Tokenizes the assembly instructions read from the file.
+ * This function will parse the assembly code into individual instructions and operands,
+ * preparing them for encoding into bytecode.
+ */
+void tokenize_instructions();
 
 #endif // ASSEMBLER_H;
