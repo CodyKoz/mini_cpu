@@ -24,6 +24,7 @@ void assemble() {
     }
 
     char file_string[512];
+    
 
     //read assembly code from a file,
     read_in_file(fptr, file_string, sizeof(file_string));
@@ -32,12 +33,21 @@ void assemble() {
     //close the file after reading, once all lines have been read into the file_string array
     fclose(fptr);
 
-    //tokenize the instructions, match them with the opcode definitions:
-    tokenize_instructions(file_string);
+    //tokenize the instructions
+    char *tokenized_instructions_array[128];
+    tokenize_instructions(file_string, tokenized_instructions_array);
 
 }
 
 
+/**
+ * @brief Reads assembly code from a file into a string array.
+ * 
+ * @param fptr Pointer to the file to read from.
+ * @param file_string Array to store the read lines of assembly code.
+ * @param file_string_size Size of the file_string array.
+ * @return void
+ */
 void read_in_file(FILE *fptr, char file_string[512], size_t file_string_size) {
     
     //TODO -> read file_string array until \n is encountered, then add that amount to where we are adding to the file_string array
@@ -56,18 +66,6 @@ void read_in_file(FILE *fptr, char file_string[512], size_t file_string_size) {
 
 }
 
-/**
- * @brief Removes newline characters from the file_string array.
- *
- * This function iterates through the file_string array and replaces newline characters
- * with null terminators to clean up the string for further processing.
- *
- * @param file_string The string from which newline characters will be removed.
- */
-void remove_newline(char *file_string) {
-
-}
-
 
 /**
  * @brief Tokenizes the assembly instructions read from the file.
@@ -77,16 +75,31 @@ void remove_newline(char *file_string) {
  *
  * @param file_string The string containing the assembly code to be tokenized.
  */
-void tokenize_instructions(char *file_string) {
+void tokenize_instructions(char *file_string, char *tokenized_instructions_array[]) {
 
     // Placeholder for actual tokenization logic
     printf("\nTokenizing instructions...\n");
+    char copy_file_string[512];
+    strncpy(copy_file_string, file_string, sizeof(copy_file_string));
+    
     char *token = strtok(file_string, "\n");
+    int token_count = 0;
 
+    //tokenize instructions line by line
     while (token != NULL) {
         printf("Token: %s\n", token);
         // Process each token as needed
         token = strtok(NULL, "\n");
+        token_count++;
+        
+    }
+
+    token = strtok(copy_file_string, "\n");
+    for (int i = 0; i < token_count; i++ ) {
+        
+        tokenized_instructions_array[i] = token;
+        token = strtok(NULL, "\n");
+        
     }
 
 }
