@@ -34,8 +34,9 @@ void assemble() {
     fclose(fptr);
 
     //tokenize the instructions
-    char *tokenized_instructions_array[128];
-    tokenize_instructions(file_string, tokenized_instructions_array);
+    int token_count = count_tokens(file_string);
+    char *tokenized_instructions_array[token_count];
+    tokenize_instructions(file_string, tokenized_instructions_array, token_count);
 
 }
 
@@ -66,6 +67,31 @@ void read_in_file(FILE *fptr, char file_string[512], size_t file_string_size) {
 
 }
 
+/**
+ * @brief counts the number of tokens in the file_stringin order to 
+ * allocate the correct amount of memory for the tokenized_instructions_array.
+ * 
+ * @param
+ * 
+ */
+int count_tokens(char *file_string) {
+
+    //count the number of tokens in the file_string
+    int token_count = 0;
+    for(int i=0; i<strlen(file_string); i++){
+        if(file_string[i] == '\n') {
+            token_count++;
+        }
+    }
+    token_count += 1;   //add one to include last token
+    
+    
+    printf("token count = %d\n", token_count);
+
+    return token_count;
+
+}
+
 
 /**
  * @brief Tokenizes the assembly instructions read from the file.
@@ -75,31 +101,21 @@ void read_in_file(FILE *fptr, char file_string[512], size_t file_string_size) {
  *
  * @param file_string The string containing the assembly code to be tokenized.
  */
-void tokenize_instructions(char *file_string, char *tokenized_instructions_array[]) {
+void tokenize_instructions(char *file_string, char *tokenized_instructions_array[], int token_count) {
 
     // Placeholder for actual tokenization logic
     printf("\nTokenizing instructions...\n");
-    char copy_file_string[512];
-    strncpy(copy_file_string, file_string, sizeof(copy_file_string));
     
     char *token = strtok(file_string, "\n");
-    int token_count = 0;
 
     //tokenize instructions line by line
-    while (token != NULL) {
-        printf("Token: %s\n", token);
-        // Process each token as needed
-        token = strtok(NULL, "\n");
-        token_count++;
-        
-    }
-
-    token = strtok(copy_file_string, "\n");
     for (int i = 0; i < token_count; i++ ) {
         
+        printf("Token %d: %s\n", i, token);
         tokenized_instructions_array[i] = token;
         token = strtok(NULL, "\n");
         
     }
+
 
 }

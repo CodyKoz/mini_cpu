@@ -47,17 +47,16 @@ instruction_def instruction_set[] = {
     {"bgt", 0xC0},
     {"return", 0xD0},
     {"noop1", 0xE0},
-    {"start", 0xEE},
+    {"start", 0xEE}, // special instruction to begin execution
     {"noop2", 0xF0},
     {"halt", 0xFF}, // special instruction to halt execution
 };
 
 
-//tokenize instruction lines
-
-
-
 //match and encode opcodes and operands
+
+
+
 //output bytecode to a file
 
 /**
@@ -81,5 +80,8 @@ void remove_newlines();
  * preparing them for encoding into bytecode.
  */
 void tokenize_instructions();
+
+
+int count_tokens();
 
 #endif // ASSEMBLER_H;

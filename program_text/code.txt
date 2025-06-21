@@ -1,5 +1,7 @@
 start:
 addi R1, 5;
-
+addi R2, 2;
+add R3, R1, R2;
+move R4, R3;
 
 halt;
