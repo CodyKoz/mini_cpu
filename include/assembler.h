@@ -23,6 +23,11 @@
     //assume each instruction line is of the form:
     // <opcode> <operand1>, <operand2>, <operand3>
 
+typedef struct {
+    char* opcode;
+    char* operands[3];          // up to 3 operands, can be registers or immediate values
+    uint8_t operand_count;      // number of operands (0, 1, 2, or 3)              
+} instruction_t;
 
 //define opcode and operand types
 
@@ -45,13 +50,34 @@ instruction_def instruction_set[] = {
     {"beq", 0xA0},
     {"blt", 0xB0},
     {"bgt", 0xC0},
-    {"return", 0xD0},
-    {"noop1", 0xE0},
+    {"ble", 0xD0},
+    {"bge", 0xE0},
     {"start", 0xEE}, // special instruction to begin execution
     {"noop2", 0xF0},
     {"halt", 0xFF}, // special instruction to halt execution
 };
 
+//opcode 
+typedef enum {
+    OPCODE_ADD,
+    OPCODE_SUB,
+    OPCODE_MULT,
+    OPCODE_DIV,
+    OPCODE_LOAD,
+    OPCODE_STORE,
+    OPCODE_LOADI,
+    OPCODE_MOVE,
+    OPCODE_ADDI,
+    OPCODE_JR,
+    OPCODE_BEQ,
+    OPCODE_BLT,
+    OPCODE_BGT,
+    OPCODE_BLE,
+    OPCODE_BGE,
+    OPCODE_START, // special instruction to begin execution
+    OPCODE_NOOP2, // no operation instruction
+    OPCODE_HALT,  // special instruction to halt execution
+} opcode_t;
 
 //match and encode opcodes and operands
 
@@ -74,6 +100,14 @@ void read_in_file();
  */
 void remove_newlines();
 
+
+/**
+ * @brief Counts the number of tokens in the file_string.
+ * This function will iterate through the file_string and count the number of newline characters,
+ * which indicates the number of separate instructions or tokens in the assembly code.
+ */
+int count_program_tokens();
+
 /**
  * @brief Tokenizes the assembly instructions read from the file.
  * This function will parse the assembly code into individual instructions and operands,
@@ -81,7 +115,13 @@ void remove_newlines();
  */
 void tokenize_instructions();
 
+/**
+ * @brief Counts the number of tokens in an individual instruction.
+ * This function will analyze a single instruction string and count the number of tokens (opcode + operands) it contains.
+ */
+int count_instruction_tokens();
 
-int count_tokens();
+void parse_instructions();
+
 
 #endif // ASSEMBLER_H;

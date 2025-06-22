@@ -74,7 +74,7 @@ void read_in_file(FILE *fptr, char file_string[512], size_t file_string_size) {
  * @param
  * 
  */
-int count_tokens(char *file_string) {
+int count_program_tokens(char *file_string) {
 
     //count the number of tokens in the file_string
     int token_count = 0;
@@ -83,10 +83,10 @@ int count_tokens(char *file_string) {
             token_count++;
         }
     }
-    token_count += 1;   //add one to include last token
+    //token_count += 1;   //add one to include last token
     
     
-    printf("token count = %d\n", token_count);
+    printf("\ntoken count = %d\n", token_count);
 
     return token_count;
 
@@ -118,4 +118,21 @@ void tokenize_instructions(char *file_string, char *tokenized_instructions_array
     }
 
 
+}
+
+
+/**
+ * @brief Counts the number of tokens in an individual instruction.
+ * 
+ * This function analyzes a single instruction string and counts the number of tokens (opcode + operands) it contains.
+ * 
+ * @param instruction The instruction string to analyze.
+ * @return The number of tokens in the instruction.
+ */
+int count_instruction_tokens(char *instruction) {
+
+}
+
+void parse_instructions() {
+    
 }
