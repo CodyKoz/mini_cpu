@@ -19,7 +19,7 @@
 #include <stdint.h>
 
 //VM constants
-#define MEMORY_SIZE 256         // size of the memory in bytes
+#define MEMORY_SIZE 512         // size of the memory in bytes
 #define REGISTER_COUNT 8        // number of registers in the VM
 
 /*
@@ -43,6 +43,8 @@ typedef struct {
     uint8_t memory[MEMORY_SIZE];            // memory array
     uint8_t registers[REGISTER_COUNT];      // array of registers
     uint8_t pc;                             // program counter
+    uint8_t ir;                             // instruction register
+    uint8_t sp;                             // stack pointer
 } vm_t;
 
 

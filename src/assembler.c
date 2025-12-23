@@ -26,9 +26,10 @@ void assemble() {
 
     //TODO -> read file_string array until \n is encountered, then add that amount to where we are adding to the file_string array
     // This will allow the program to read the file line by line w/o overriding the previous line.
+    int i = 0;
     while (fgets(file_string, sizeof(file_string), fptr) != NULL) {
-        printf("Read line: %s", file_string);
-        
+        printf("Read line %d: %s", i, file_string);
+        i++;
     }
 
 
